@@ -1,0 +1,43 @@
+<Page
+    x:Class="Lumencast.App.Views.RecordingView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Padding="32" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Style="{StaticResource TitleText}" Text="New recording"/>
+        <Border Grid.Row="1" CornerRadius="12" Background="{ThemeResource SurfaceMutedBrush}" Padding="24">
+            <StackPanel Spacing="20">
+                <StackPanel Spacing="6">
+                    <TextBlock Style="{StaticResource BodyText}" Text="Source"/>
+                    <ComboBox x:Name="SourceCombo" PlaceholderText="Choose what to record"
+                              SelectionChanged="OnSourceChanged" MinWidth="320"/>
+                </StackPanel>
+                <StackPanel Spacing="6">
+                    <TextBlock Style="{StaticResource BodyText}" Text="Audio"/>
+                    <ToggleSwitch x:Name="SystemAudio" Header="System audio" IsOn="True"/>
+                    <ToggleSwitch x:Name="MicAudio" Header="Microphone" IsOn="False"/>
+                </StackPanel>
+                <StackPanel Spacing="6">
+                    <TextBlock Style="{StaticResource BodyText}" Text="Frame rate"/>
+                    <ComboBox x:Name="FpsCombo" SelectedIndex="1">
+                        <ComboBoxItem Content="30 fps"/>
+                        <ComboBoxItem Content="60 fps"/>
+                    </ComboBox>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+            <Button Click="OnCancel" Padding="20,10" Content="Cancel"/>
+            <Button Style="{StaticResource AccentButtonStyle}" Click="OnStart" Padding="20,10">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE7C8;"/>
+                    <TextBlock Text="Start recording"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Page>
