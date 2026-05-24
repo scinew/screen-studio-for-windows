@@ -1,0 +1,31 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.binlog
+
+# Rider / Visual Studio
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# App build artefacts
+*.appx
+*.appxbundle
+*.msix
+AppPackages/
+BundleArtifacts/
+
+# Coverage
+coverage/
+*.coverage
+*.coveragexml
+
+# Temp
+*.tmp
+*.log
